@@ -173,7 +173,7 @@ namespace ActiveReports.Samples.ReportsGallery
 					{
 						if(e.Node.Parent.Parent!=null)
 						{
-							MessageBox.Show(Properties.Resources.InvalidFileText);
+							MessageBox.Show(this, Properties.Resources.InvalidFileText, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 						}
 					}
 				}

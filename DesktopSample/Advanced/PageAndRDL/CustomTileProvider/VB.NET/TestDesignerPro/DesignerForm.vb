@@ -132,14 +132,18 @@ Public Class DesignerForm
 
 	'Getting the Designer to Save the Report on Menu Item "Save" click
 	Private Sub OnSave(ByVal sender As Object, ByVal e As EventArgs)
-		If String.IsNullOrEmpty(_reportName) OrElse String.IsNullOrEmpty(Path.GetDirectoryName(_reportName)) OrElse Not File.Exists(_reportName) Then
-			If PerformSaveAs() Then
+		Try
+			If String.IsNullOrEmpty(_reportName) OrElse String.IsNullOrEmpty(Path.GetDirectoryName(_reportName)) OrElse Not File.Exists(_reportName) Then
+				If PerformSaveAs() Then
+					reportDesigner.SaveReport(New FileInfo(_reportName))
+				End If
+			Else
 				reportDesigner.SaveReport(New FileInfo(_reportName))
 			End If
-		Else
-			reportDesigner.SaveReport(New FileInfo(_reportName))
-		End If
-		SetReportName(_reportName)
+			SetReportName(_reportName)
+		Catch ex As Exception
+			MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+		End Try
 	End Sub
 
 	Private Sub ShowHideGroupEditor()
@@ -152,7 +156,11 @@ Public Class DesignerForm
 
 	'Getting the Designer to Save the Report on Menu Item "Save As" click
 	Private Sub OnSaveAs(ByVal sender As Object, ByVal e As EventArgs)
-		PerformSaveAs()
+		Try
+			PerformSaveAs()
+		Catch ex As Exception
+			MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+		End Try
 	End Sub
 
 	Private Function PerformSaveAs() As Boolean
@@ -189,14 +197,18 @@ Public Class DesignerForm
 	'Checking whether modifications have been made to the report loaded to the designer
 	Private Function ConfirmSaveChanges() As Boolean
 		If reportDesigner.IsDirty Then
-			Dim result As DialogResult = MessageBox.Show(My.Resources.SaveConformation, "", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question)
+			Dim result As DialogResult = MessageBox.Show(Me, My.Resources.SaveConformation, Me.Text, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question)
 
 			If result = DialogResult.Cancel Then
 				Return False
 			End If
 			If result = DialogResult.Yes Then
-
-				Return PerformSaveAs()
+				Try
+					Return PerformSaveAs()
+				Catch ex As Exception
+					MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+					Return False
+				End Try
 			End If
 		End If
 		Return True

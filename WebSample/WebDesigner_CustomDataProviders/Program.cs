@@ -36,15 +36,6 @@ else
 app.UseReportDesigner(config =>
 {
     config.UseFileStore(ResourcesRootDirectory, null, FileStoreOptions.NestedFoldersLookup);
-    config.UseDataProviders(
-    [
-        new DataProviderInfo("SQLITE",
-            typeof(SQLiteFactory).AssemblyQualifiedName,
-            null),
-		new DataProviderInfo("ODATA",
-			typeof(C1ODataProviderFactory).AssemblyQualifiedName,
-			typeof(C1ODataConnectionAdapter).AssemblyQualifiedName)
-    ]);
     config.OmitViewerConfiguration = true;
     config.UseConfig(Path.Combine(app.Environment.ContentRootPath, "ActiveReports.config"));
 });
@@ -52,15 +43,6 @@ app.UseReportDesigner(config =>
 app.UseReportViewer(config =>
 {
     config.UseFileStore(ResourcesRootDirectory);
-    config.UseDataProviders(
-    [
-		new DataProviderInfo("SQLITE",
-			typeof(SQLiteFactory).AssemblyQualifiedName,
-			null),
-		new DataProviderInfo("ODATA",
-			typeof(C1ODataProviderFactory).AssemblyQualifiedName,
-			typeof(C1ODataConnectionAdapter).AssemblyQualifiedName)
-	]);
     config.UseConfig(Path.Combine(app.Environment.ContentRootPath, "ActiveReports.config"));
 });
 app.UseFileServer();

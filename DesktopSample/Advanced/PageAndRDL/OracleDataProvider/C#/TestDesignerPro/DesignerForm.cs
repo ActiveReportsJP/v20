@@ -28,7 +28,6 @@ namespace ActiveReports.Samples.TestDesignerPro
 
 			_exportForm = new ExportForm();
 			_exportViewerFactory = new ExportViewerFactory();
-			reportDesigner.DesignerTabChanged += ReportDesigner_DesignerTabChanged;
 			reportDesigner.NewReport(DesignerReportType.Page);//デザイナで空のページレポートを設定します。
 
 			//ツールボックス、レポートエクスプローラおよびプロパティグリッドに項目を追加します。
@@ -70,18 +69,33 @@ namespace ActiveReports.Samples.TestDesignerPro
 			reportDesigner.ReportChanged += (_, __) => UpdateReportName();
 			InitGroupEditorToggle();
 			SetExportState(false);
+
+			reportDesigner.LayoutChanged += (_, args) =>
+			{
+				if (args.Type == LayoutChangeType.ReportLoad || args.Type == LayoutChangeType.ReportClear)
+				{
+					RefreshExportEnabled();
+				}
+			};
+			RefreshExportEnabled();
 		}
 
-		private void ReportDesigner_DesignerTabChanged(object sender, EventArgs e)
-		{
-			if (reportDesigner == null || reportDesigner.ActiveTab == DesignerTab.Designer)
-			{
-				SetExportState(false);
-				return;
-			}
 
-			bool enabledExport = reportDesigner.ActiveTab == DesignerTab.Preview && reportDesigner.ReportViewer != null;
-			SetExportState(enabledExport);
+		private void RefreshExportEnabled()
+		{
+			reportDesigner.ActiveTabChanged -= OnEnableExport;
+			reportDesigner.ActiveTabChanged += OnEnableExport;
+			OnEnableExport(this, EventArgs.Empty);
+		}
+
+		private void OnEnableExport(object sender, EventArgs eventArgs)
+		{
+			SetExportState(IsEnabledExportButton());
+		}
+
+		private bool IsEnabledExportButton()
+		{
+			return reportDesigner.ActiveTab == DesignerTab.Preview;
 		}
 
 		private void SetExportState(bool state)
@@ -281,24 +295,38 @@ namespace ActiveReports.Samples.TestDesignerPro
 		//デザイナで「上書きを保存」をクリックして、新しいレポートを開きます。
 		private void OnSave(object sender, EventArgs e)
 		{
-			if (string.IsNullOrEmpty(_reportName)
-				|| string.IsNullOrEmpty(Path.GetDirectoryName(_reportName))
-				|| !File.Exists(_reportName))
-			{
-				if (PerformSaveAs())
+			try
+			{				
+				if (string.IsNullOrEmpty(_reportName)
+					|| string.IsNullOrEmpty(Path.GetDirectoryName(_reportName))
+					|| !File.Exists(_reportName))
+				{
+					if (PerformSaveAs())
+						reportDesigner.SaveReport(new FileInfo(_reportName));
+				}
+				else
+				{
 					reportDesigner.SaveReport(new FileInfo(_reportName));
+				}
+				SetReportName(_reportName);
 			}
-			else
+			catch (Exception ex)
 			{
-				reportDesigner.SaveReport(new FileInfo(_reportName));
+				MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
-			SetReportName(_reportName);
 		}
 
 		//デザイナで「名前を付けて保存」をクリックして、新しいレポートを開きます。
 		private void OnSaveAs(object sender, EventArgs e)
 		{
-			PerformSaveAs();
+			try
+			{
+				PerformSaveAs();
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 		}
 
 		private bool PerformSaveAs()
@@ -354,7 +382,15 @@ namespace ActiveReports.Samples.TestDesignerPro
 				}
 				if (result == DialogResult.Yes)
 				{
-					return PerformSaveAs();
+					try
+					{
+						return PerformSaveAs();
+					}
+					catch (Exception ex)
+					{
+						MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+						return false;
+					}
 				}
 			}
 			return true;

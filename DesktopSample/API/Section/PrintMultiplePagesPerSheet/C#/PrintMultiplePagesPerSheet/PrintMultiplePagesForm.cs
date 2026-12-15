@@ -1,11 +1,12 @@
-﻿using System;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using System.Xml;
-using GrapeCity.ActiveReports;
+﻿using GrapeCity.ActiveReports;
 using GrapeCity.ActiveReports.Document.Section;
 using GrapeCity.ActiveReports.Printing;
+using System;
+using System.Drawing;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+using System.Xml;
 
 namespace ActiveReports.Samples.PrintMultiplePagesPerSheet
 {
@@ -41,13 +42,13 @@ namespace ActiveReports.Samples.PrintMultiplePagesPerSheet
 		[STAThread]
 		static void Main() 
 		{
-            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+			Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+			Application.EnableVisualStyles();
+			Application.SetCompatibleTextRenderingDefault(false);
 #if NET6_0_OR_GREATER
 			Application.SetHighDpiMode(HighDpiMode.DpiUnawareGdiScaled);
 #endif
-            Application.Run(new PrintMultiplePagesForm());
+			Application.Run(new PrintMultiplePagesForm());
 		}
 
 		/// <summary>
@@ -166,7 +167,31 @@ namespace ActiveReports.Samples.PrintMultiplePagesPerSheet
 				_currentNumberOfPagesPrinted = 0;
 				_numberOfPagesToPrint = _pageCount / _numberOfPagesPerPrinterPage;
 				_numberOfPagesToPrint += (_pageCount % _numberOfPagesPerPrinterPage) > 0 ? 1 : 0;
-				_printDocument.Print();
+
+				_printDocument.DocumentName = _numberOfPagesToPrint.ToString();
+
+				btnPrint.Enabled = false;
+				var thread = new Thread(() =>
+				{
+					Exception error = null;
+					try
+					{
+						_printDocument.Print();
+					}
+					catch (Exception ex)
+					{
+						error = ex;
+					}
+
+					BeginInvoke(new Action(() =>
+					{
+						btnPrint.Enabled = true;
+						if (error != null)
+							MessageBox.Show(this, error.Message);
+					}));
+				});
+				thread.SetApartmentState(ApartmentState.STA);
+				thread.Start();
 			}
 		}
 

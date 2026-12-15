@@ -1,45 +1,40 @@
 {
-  "name": "webdesigner_angular",
+  "name": "WebDesigner_Angular_Core.Client",
   "version": "0.0.0",
   "scripts": {
-    "deploy-bundles": "ncp ./node_modules/@mescius/activereportsnet-viewer-ja/dist ./src/assets && ncp ./node_modules/@mescius/activereportsnet-designer-ja/dist ./src/assets",
+    "deploy-bundles": "ncp ./node_modules/@mescius/activereportsnet-viewer-ja/esm ./src/assets && ncp ./node_modules/@mescius/activereportsnet-designer-ja/dist/esm ./src/assets",
     "ng": "ng",
     "start": "ng serve --port 44431 --proxy-config src/proxy.conf.js",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
     "prestart": "node aspnetcore-https",
     "start:windows": "ng serve --ssl --ssl-cert \"%APPDATA%\\ASP.NET\\https\\%npm_package_name%.pem\" --ssl-key \"%APPDATA%\\ASP.NET\\https\\%npm_package_name%.key\" --host=127.0.0.1",
     "start:default": "ng serve --ssl --ssl-cert \"$HOME/.aspnet/https/${npm_package_name}.pem\" --ssl-key \"$HOME/.aspnet/https/${npm_package_name}.key\" --host=127.0.0.1"
   },
   "private": true,
+  "packageManager": "npm@11.7.0",
   "dependencies": {
-    "@angular/animations": "^20.3.6",
-    "@angular/common": "^20.3.6",
-    "@angular/compiler": "^20.3.6",
-    "@angular/core": "^20.3.6",
-    "@angular/forms": "^20.3.6",
-    "@angular/platform-browser": "^20.3.6",
-    "@angular/platform-browser-dynamic": "^20.3.6",
-    "@angular/platform-server": "^20.3.6",
-    "@angular/router": "^20.3.6",
-    "@mescius/activereportsnet-designer-ja": "20.0.1",
-    "@mescius/activereportsnet-viewer-ja": "20.0.1",
-    "oidc-client": "^1.11.5",
-    "popper.js": "^1.16.0",
-    "run-script-os": "^1.1.6",
-    "rxjs": "~7.5.5",
-    "tslib": "^2.4.0",
-    "zone.js": "~0.15.1"
+    "@angular/common": "^22.0.6",
+    "@angular/compiler": "^22.0.6",
+    "@angular/core": "^22.0.6",
+    "@angular/forms": "^22.0.6",
+    "@angular/platform-browser": "^22.0.6",
+    "@angular/router": "^22.0.6",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.1",
+
+    "@mescius/activereportsnet-designer-ja": "20.2.0",
+    "@mescius/activereportsnet-viewer-ja": "20.2.0"
+  },
+  "overrides": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "vite": "~8.3.3"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^20.3.6",
-    "@angular/cli": "^20.3.6",
-    "@angular/compiler-cli": "^20.3.6",
-    "karma": "~6.4.0",
-    "karma-chrome-launcher": "~3.1.1",
-    "karma-coverage": "~2.2.0",
-    "typescript": "~5.8.3",
+    "@angular/build": "^22.0.5",
+    "@angular/cli": "^22.0.5",
+    "@angular/compiler-cli": "^22.0.6",
+    "typescript": "~6.0.3",
     "ncp": "^2.0.0"
   }
 }

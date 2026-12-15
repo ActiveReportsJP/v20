@@ -8,7 +8,7 @@ import { JSViewer, createViewer } from '@mescius/activereportsnet-viewer-ja';
   templateUrl: './home.component.html',
   styleUrls: [
     './home.component.css',
-    '../../../node_modules/@mescius/activereportsnet-designer-ja/dist/web-designer.css',
+    '../../../node_modules/@mescius/activereportsnet-designer-ja/dist/esm/web-designer.css',
     '../../../node_modules/@mescius/activereportsnet-viewer-ja/dist/jsViewer.min.css'
   ],
   encapsulation: ViewEncapsulation.None,
@@ -37,7 +37,7 @@ export class HomeComponent implements OnInit {
       language: this.currentLanguage,
       rpx: { enabled: true },
       appBar: { openButton: { visible: true } },
-      data: { dataSets: { visible: true, canModify: true }, dataSources: { canModify: true } },
+      data: { dataSets: { visible: true, canModify: true }, dataSources: { canModify: true, options: { predefinedProviders: ['SQL', 'OLEDB', 'ODBC', 'JSON', 'CSV', 'XML'] } } },
       preview: {
         openViewer: (options: any) => {
           if (this.viewer) {

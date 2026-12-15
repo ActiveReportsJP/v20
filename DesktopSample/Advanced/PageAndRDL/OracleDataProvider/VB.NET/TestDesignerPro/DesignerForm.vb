@@ -23,7 +23,6 @@ Public Class DesignerForm
 
 		_exportForm = New ExportForm
 		_exportViewerFactory = New ExportViewerFactory
-		AddHandler reportDesigner.DesignerTabChanged, AddressOf ReportDesigner_DesignerTabChanged
 
 		reportDesigner.NewReport(DesignerReportType.Page) 'Sets the designer to create a blank page based report
 		'Populating the ToolBox, ReportExplorer and PropertyGrid.
@@ -46,21 +45,33 @@ Public Class DesignerForm
 		AddHandler reportDesigner.ReportChanged, AddressOf UpdateReportName
 		InitGroupEditorToggle()
 		SetExportState(False)
+
+		AddHandler reportDesigner.LayoutChanged, Sub(sender, args)
+													 If args.Type = LayoutChangeType.ReportLoad OrElse args.Type = LayoutChangeType.ReportClear Then
+														 RefreshExportEnabled()
+													 End If
+												 End Sub
+
+		RefreshExportEnabled()
 	End Sub
 
-	Private Sub ReportDesigner_DesignerTabChanged(o As Object, e As EventArgs)
-		If reportDesigner Is Nothing Or reportDesigner.ActiveTab = DesignerTab.Designer Then
-			SetExportState(False)
-			Return
-		End If
-
-		Dim enabledExport As Boolean = reportDesigner.ActiveTab = DesignerTab.Preview And Not (reportDesigner.ReportViewer Is Nothing)
-		SetExportState(enabledExport)
+	Private Sub RefreshExportEnabled()
+		RemoveHandler reportDesigner.ActiveTabChanged, AddressOf OnEnableExport
+		AddHandler reportDesigner.ActiveTabChanged, AddressOf OnEnableExport
+		OnEnableExport(Me, EventArgs.Empty)
 	End Sub
+
+	Private Sub OnEnableExport(sender As Object, eventArgs As EventArgs)
+		SetExportState(IsEnabledExportButton())
+	End Sub
+
+	Private Function IsEnabledExportButton() As Boolean
+		Return reportDesigner.ActiveTab = DesignerTab.Preview
+	End Function
 
 	Private Sub SetExportState(state As Boolean)
-		If Not (_exportToolStrip Is Nothing) Then _exportToolStrip.Enabled = state
-		If Not (_exportToolStripButton Is Nothing) Then _exportToolStripButton.Enabled = state
+		If _exportToolStrip IsNot Nothing Then _exportToolStrip.Enabled = state
+		If _exportToolStripButton IsNot Nothing Then _exportToolStripButton.Enabled = state
 	End Sub
 
 	Private Sub Export()
@@ -226,14 +237,18 @@ Public Class DesignerForm
 
 	'Getting the Designer to open a report on "Save" menu item click.
 	Private Sub OnSave(ByVal sender As Object, ByVal e As EventArgs)
-		If String.IsNullOrEmpty(_reportName) OrElse String.IsNullOrEmpty(Path.GetDirectoryName(_reportName)) OrElse Not File.Exists(_reportName) Then
-			If PerformSaveAs() Then
+		Try
+			If String.IsNullOrEmpty(_reportName) OrElse String.IsNullOrEmpty(Path.GetDirectoryName(_reportName)) OrElse Not File.Exists(_reportName) Then
+				If PerformSaveAs() Then
+					reportDesigner.SaveReport(New FileInfo(_reportName))
+				End If
+			Else
 				reportDesigner.SaveReport(New FileInfo(_reportName))
 			End If
-		Else
-			reportDesigner.SaveReport(New FileInfo(_reportName))
-		End If
-		SetReportName(_reportName)
+			SetReportName(_reportName)
+		Catch ex As Exception
+			MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+		End Try
 	End Sub
 
 	Private Sub ShowHideGroupEditor()
@@ -246,7 +261,11 @@ Public Class DesignerForm
 
 	'Getting the Designer to open a report on "Save As" menu item click.
 	Private Sub OnSaveAs(ByVal sender As Object, ByVal e As EventArgs)
-		PerformSaveAs()
+		Try
+			PerformSaveAs()
+		Catch ex As Exception
+			MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+		End Try
 	End Sub
 
 	Private Function PerformSaveAs() As Boolean
@@ -284,14 +303,18 @@ Public Class DesignerForm
 	'Checking whether modifications have been made to the report loaded to the designer
 	Private Function ConfirmSaveChanges() As Boolean
 		If reportDesigner.IsDirty Then
-			Dim result As DialogResult = MessageBox.Show(My.Resources.SaveConformation, "", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question)
+			Dim result As DialogResult = MessageBox.Show(Me, My.Resources.SaveConformation, Me.Text, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question)
 
 			If result = DialogResult.Cancel Then
 				Return False
 			End If
 			If result = DialogResult.Yes Then
-
-				Return PerformSaveAs()
+				Try
+					Return PerformSaveAs()
+				Catch ex As Exception
+					MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+					Return False
+				End Try
 			End If
 		End If
 		Return True

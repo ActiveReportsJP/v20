@@ -165,7 +165,7 @@ Public Class MainForm
 		'
 		'会社名が選択されているかどうかを確認します。
 		If cbCompanyName.SelectedItem Is Nothing Then
-			MessageBox.Show(My.Resources.SelectCompanyName)
+			MessageBox.Show(Me, My.Resources.SelectCompanyName, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.[Error])
 
 			Cursor = Cursors.Arrow
 			Return

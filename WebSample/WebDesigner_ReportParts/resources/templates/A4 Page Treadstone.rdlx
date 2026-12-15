@@ -37,11 +37,6 @@
             </ReportItems>
           </Page>
         </Pages>
-        <Grouping Name="FixedPage1_Group">
-          <GroupExpressions>
-            <GroupExpression>=Fields!OrderID.Value</GroupExpression>
-          </GroupExpressions>
-        </Grouping>
       </FixedPage>
     </ReportItems>
   </Body>

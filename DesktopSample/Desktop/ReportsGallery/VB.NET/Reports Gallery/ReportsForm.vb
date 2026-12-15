@@ -155,7 +155,7 @@ Public Class ReportsForm
 			Else
 				If e.Node.Parent IsNot Nothing Then
 					If e.Node.Parent.Parent IsNot Nothing Then
-						MessageBox.Show(My.Resources.Resources.InvalidFileText)
+						MessageBox.Show(Me, My.Resources.Resources.InvalidFileText, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.[Error])
 					End If
 				End If
 			End If

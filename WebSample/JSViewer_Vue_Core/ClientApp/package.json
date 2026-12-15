@@ -9,23 +9,23 @@
     "build": "webpack --mode production"
   },
   "devDependencies": {
-    "@babel/core": "^7.16.0",
-    "@babel/plugin-proposal-class-properties": "^7.4.4",
-    "@babel/preset-env": "^7.4.5",
-    "@vue/compiler-sfc": "^3.5.22",
-    "babel-loader": "^8.2.3",
-    "copy-webpack-plugin": "^13.0.1",
-    "css-loader": "^6.5.1",
+    "@babel/core": "^8.0.1",
+    "@babel/plugin-transform-class-properties": "^8.0.1",
+    "@babel/preset-env": "^8.0.2",
+    "@vue/compiler-sfc": "^3.5.39",
+    "babel-loader": "^10.1.1",
+    "copy-webpack-plugin": "^14.0.0",
+    "css-loader": "^7.1.4",
     "style-loader": "^4.0.0",
-    "html-webpack-plugin": "^5.6.4",
+    "html-webpack-plugin": "^5.6.7",
     "vue-loader": "^17.4.2",
-    "webpack": "^5.102.1",
-    "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "^5.2.2",
-    "@mescius/activereportsnet-viewer-ja": "20.0.1"
+    "webpack": "^5.108.4",
+    "webpack-cli": "^7.2.1",
+    "webpack-dev-server": "^6.0.0",
+    "@mescius/activereportsnet-viewer-ja": "20.2.0"
   },
   "dependencies": {
-    "vue": "^3.5.22",
-    "core-js": "^3.46.0"
+    "vue": "^3.5.39",
+    "core-js": "^3.49.0"
   }
 }

@@ -103,12 +103,12 @@ Public Class PDFDigitalSignature
 			Process.Start(ProcessProperties)
 
 			' 通知メッセージを表示します。
-			MessageBox.Show(My.Resources.Resource.FinishExportMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+			MessageBox.Show(Me, My.Resources.Resource.FinishExportMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
 		Catch ex As PdfSigningException
 			File.Delete(tempPath)
-			MessageBox.Show(My.Resources.Resource.LimitMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+			MessageBox.Show(Me, My.Resources.Resource.LimitMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
 		Catch ex As Exception
-			MessageBox.Show(ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+			MessageBox.Show(Me, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
 		Finally
 			' カーソルを元に戻します
 			Cursor = tmpCursor

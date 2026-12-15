@@ -371,13 +371,12 @@
 												<TableCell>
 													<ReportItems>
 														<Textbox Name="TextBox8">
-															<Value>=Fields!生産着手日.Value</Value>
+															<Value>=Format(CDate(Fields!生産着手日.Value), "d")</Value>
 															<Style>
 																<FontFamily>ＭＳ 明朝</FontFamily>
 																<FontSize>10pt</FontSize>
 																<FontStyle>Normal</FontStyle>
 																<FontWeight>400</FontWeight>
-																<Format>d</Format>
 																<PaddingBottom>2pt</PaddingBottom>
 																<PaddingLeft>2pt</PaddingLeft>
 																<PaddingRight>2pt</PaddingRight>
@@ -392,13 +391,12 @@
 												<TableCell>
 													<ReportItems>
 														<Textbox Name="TextBox9">
-															<Value>=Fields!生産納期.Value</Value>
+															<Value>=Format(CDate(Fields!生産納期.Value), "d")</Value>
 															<Style>
 																<FontFamily>ＭＳ 明朝</FontFamily>
 																<FontSize>10pt</FontSize>
 																<FontStyle>Normal</FontStyle>
 																<FontWeight>400</FontWeight>
-																<Format>d</Format>
 																<PaddingBottom>2pt</PaddingBottom>
 																<PaddingLeft>2pt</PaddingLeft>
 																<PaddingRight>2pt</PaddingRight>
@@ -518,13 +516,12 @@
 							<Textbox Name="TextBox25">
 								<Height>0.6cm</Height>
 								<Left>4.2cm</Left>
-								<Value>=Fields!生産指示日.Value</Value>
+								<Value>=Format(CDate(Fields!生産指示日.Value), "d")</Value>
 								<Style>
 									<FontFamily>ＭＳ 明朝</FontFamily>
 									<FontSize>10pt</FontSize>
 									<FontStyle>Normal</FontStyle>
 									<FontWeight>400</FontWeight>
-									<Format>d</Format>
 									<PaddingBottom>2pt</PaddingBottom>
 									<PaddingLeft>2pt</PaddingLeft>
 									<PaddingRight>2pt</PaddingRight>
@@ -558,13 +555,12 @@
 							<Textbox Name="TextBox27">
 								<Height>0.6cm</Height>
 								<Left>4.2cm</Left>
-								<Value>=Fields!客先納期.Value</Value>
+								<Value>=Format(CDate(Fields!客先納期.Value), "d")</Value>
 								<Style>
 									<FontFamily>ＭＳ 明朝</FontFamily>
 									<FontSize>10pt</FontSize>
 									<FontStyle>Normal</FontStyle>
 									<FontWeight>400</FontWeight>
-									<Format>d</Format>
 									<PaddingBottom>2pt</PaddingBottom>
 									<PaddingLeft>2pt</PaddingLeft>
 									<PaddingRight>2pt</PaddingRight>

@@ -179,7 +179,7 @@ namespace ActiveReports.Samples.BoundData
 			//会社名が選択されているかどうかを確認します。
 			if (cbCompanyName.SelectedItem == null)
 			{
-				MessageBox.Show(Properties.Resources.SelectCompanyName);
+				MessageBox.Show(this, Properties.Resources.SelectCompanyName, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
 				Cursor = Cursors.Arrow;
 				return;
 			}

@@ -47,7 +47,7 @@ Public Class StartForm
 			frm.Show()
 			frm.LoadReport(rpt)
 		Catch ex As ReportException
-			MessageBox.Show(ex.ToString(), Text)
+			MessageBox.Show(Me, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.[Error])
 		End Try
 	End Sub 'btnCustomers_Click
 

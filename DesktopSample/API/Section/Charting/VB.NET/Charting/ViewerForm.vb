@@ -73,7 +73,7 @@ Public Class ViewerForm
 
 			arvMain.LoadDocument(DirectCast(rpt, SectionReport))
 		Catch ex As Exception
-			MessageBox.Show(ex.ToString)
+			MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.[Error])
 		End Try
 
 	End Sub

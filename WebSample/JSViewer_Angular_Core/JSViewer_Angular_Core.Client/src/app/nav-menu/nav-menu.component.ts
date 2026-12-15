@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, ChangeDetectorRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ReportDescriptor } from './ReportDescriptor';
 import { RouterModule } from '@angular/router';
@@ -25,17 +25,18 @@ export class NavMenuComponent {
         this.isExpanded = !this.isExpanded;
     }
 
-  constructor(http: HttpClient, @Inject('BASE_URL') baseUrl: string) {
+  constructor(http: HttpClient, @Inject('BASE_URL') baseUrl: string, private cdr: ChangeDetectorRef) {
         this.ListTitle = 'JSビューワ - Angularサンプル';
 
         http.get<ReportDescriptor[]>(baseUrl + 'reports').subscribe({
-            next: result => {
+            next: (result: ReportDescriptor[]) => {
                 this.reports = result;
                 this.reports.forEach(function (report) {
                     report.useSnapshot = report.hasSnapshot;
                 });
+                this.cdr.markForCheck();
             },
-            error: error => console.error(error)
+            error: (error: unknown) => console.error(error)
         });
     }
 }

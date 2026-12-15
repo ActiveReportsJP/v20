@@ -30,7 +30,7 @@ Public Class StartForm
 			rpt.Document.Printer.PrinterName = String.Empty
 			arvMain.LoadDocument(rpt)
 		Catch ex As ReportException
-			MessageBox.Show(ex.ToString(), Text)
+			MessageBox.Show(Me, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.[Error])
 		End Try
 	End Sub
 

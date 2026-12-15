@@ -54,7 +54,7 @@ arWebDesigner.create('#ar-web-designer', {
     },
     data: {
         dataTab: { visible: false },
-        dataSources: { visible:false, shared : {enabled:false} },
+        dataSources: { visible:false, shared : {enabled:false}, options: { predefinedProviders: ['SQL', 'OLEDB', 'ODBC', 'JSON', 'CSV', 'XML'] } },
         dataSets: { visible:false },
     },
     styles:{

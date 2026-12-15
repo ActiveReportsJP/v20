@@ -61,7 +61,7 @@ Public Class ViewerForm
 					Call RunReport_UnboundDataSet()
 			End Select
 		Catch ex As Exception
-			MessageBox.Show(ex.ToString)
+			MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.[Error])
 		Finally
 			' 
 			'カーソルを元に戻す。

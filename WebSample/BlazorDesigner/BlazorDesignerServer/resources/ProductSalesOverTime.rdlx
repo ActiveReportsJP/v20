@@ -219,7 +219,7 @@
 										<Name>North America Sales</Name>
 										<Values>
 											<DataValue>
-												<Value>=Sum(ToDouble(Fields.Item("North America Sales").Value))</Value>
+												<Value>=Sum(IIF(ToString(Fields.Item("North America Sales").Value) = "", Nothing,ToDouble(Fields.Item("North America Sales").Value)))</Value>
 												<Caption>North America Sales</Caption>
 											</DataValue>
 										</Values>
@@ -247,7 +247,7 @@
 										<Name>EU Sales</Name>
 										<Values>
 											<DataValue>
-												<Value>=Sum(ToDouble(Fields.Item("EU Sales").Value))</Value>
+												<Value>=Sum(IIF(ToString(Fields.Item("EU Sales").Value) = "", Nothing,ToDouble(Fields.Item("EU Sales").Value)))</Value>
 												<Caption>EU Sales</Caption>
 											</DataValue>
 										</Values>
@@ -275,7 +275,7 @@
 										<Name>JP Sales</Name>
 										<Values>
 											<DataValue>
-												<Value>=Sum(ToDouble(Fields.Item("JP Sales").Value))</Value>
+												<Value>=Sum(IIF(ToString(Fields.Item("JP Sales").Value) = "", Nothing,ToDouble(Fields.Item("JP Sales").Value)))</Value>
 												<Caption>JP Sales</Caption>
 											</DataValue>
 										</Values>

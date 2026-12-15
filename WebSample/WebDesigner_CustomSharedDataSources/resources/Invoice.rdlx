@@ -282,7 +282,7 @@
 									<VerticalAlign>Bottom</VerticalAlign>
 								</Style>
 								<ZIndex>3</ZIndex>
-								<Value>=DateTime.Parse(Fields!OrderDate.Value).AddYears(Year(Now()) - 1 - Year(DateTime.Parse(Fields!OrderDate.Value))).ToString("MM/dd/yyyy")</Value>
+								<Value>=DateTime.ParseExact(Fields!OrderDate.Value, "MM/dd/yy", CultureInfo.InvariantCulture).AddYears(Year(Now()) - 1 - Year(DateTime.ParseExact(Fields!OrderDate.Value, "MM/dd/yy", CultureInfo.InvariantCulture))).ToString("MM/dd/yyyy")</Value>
 							</Textbox>
 							<Textbox Name="TextBox24">
 								<Top>3.5in</Top>
@@ -302,7 +302,7 @@
 									<VerticalAlign>Bottom</VerticalAlign>
 								</Style>
 								<ZIndex>3</ZIndex>
-								<Value>=Fields!OrderID.Value &amp; DateTime.Parse(Fields!RequiredDate.Value).ToString("yyddMM")</Value>
+								<Value>=Fields!OrderID.Value &amp; DateTime.ParseExact(Fields!RequiredDate.Value, "M/d/yyyy", CultureInfo.InvariantCulture).ToString("yyddMM")</Value>
 							</Textbox>
 							<Textbox Name="TextBox25">
 								<Top>3.8in</Top>
@@ -321,7 +321,7 @@
 									<VerticalAlign>Bottom</VerticalAlign>
 								</Style>
 								<ZIndex>3</ZIndex>
-								<Value>=DateTime.Parse(Fields!ShippedDate.Value).AddYears(Year(Now()) - 1 - Year(DateTime.Parse(Fields!ShippedDate.Value))).ToString("MM/dd/yyyy")</Value>
+								<Value>=DateTime.ParseExact(Fields!ShippedDate.Value, "M/d/yyyy", CultureInfo.InvariantCulture).AddYears(Year(Now()) - 1 - Year(DateTime.ParseExact(Fields!ShippedDate.Value, "M/d/yyyy", CultureInfo.InvariantCulture))).ToString("MM/dd/yyyy")</Value>
 							</Textbox>
 							<Table Name="Table1">
 								<Top>11.43cm</Top>

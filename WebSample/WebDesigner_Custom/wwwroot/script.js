@@ -43,6 +43,7 @@ getReports().then(reports => {
         ],
         data: {
             dataTab: { visible: false },
+            dataSources: { options: { predefinedProviders: ['SQL', 'OLEDB', 'ODBC', 'JSON', 'CSV', 'XML'] } },
         },
         menu: {
             logo: { custom: { type: 'css', class: 'example-icon' } },

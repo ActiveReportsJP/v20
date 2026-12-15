@@ -29,7 +29,7 @@ Public Class MainForm
 			Try
 				data = DataLayer.CreateData(_service)
 			Catch ex As Exception
-				MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.[Error])
+				MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.[Error])
 				Return
 			End Try
 		End If

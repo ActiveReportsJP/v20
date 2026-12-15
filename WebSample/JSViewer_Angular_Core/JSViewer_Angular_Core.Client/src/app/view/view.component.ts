@@ -1,5 +1,5 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { ActivatedRoute, Params } from '@angular/router';
 import { ReportViewerComponent } from '../report-viewer/report-viewer.component';
 
 @Component({
@@ -12,12 +12,13 @@ export class ViewComponent implements OnInit, OnDestroy {
   public reportName: string = "";
   private sub: any;
 
-  constructor(private route: ActivatedRoute) {
+  constructor(private route: ActivatedRoute, private cdr: ChangeDetectorRef) {
   }
 
   ngOnInit() {
-    this.sub = this.route.params.subscribe(params => {
+    this.sub = this.route.params.subscribe((params: Params) => {
       this.reportName = params['id'];
+      this.cdr.markForCheck();
     });
   }
 

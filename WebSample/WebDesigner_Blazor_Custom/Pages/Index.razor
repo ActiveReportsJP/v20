@@ -69,7 +69,17 @@
             "Courier New",
             "Times New Roman"
         };
-        _dataSettings = new DataSettings() { DataTab = new DataTab() { Visible = false } };
+        _dataSettings = new DataSettings()
+        {
+            DataTab = new DataTab() { Visible = false },
+            DataSources = new DataSources()
+            {
+                Options = new DataSourcesOptions()
+                {
+                    PredefinedProviders = new[] { Providers.SQL, Providers.OLEDB, Providers.ODBC, Providers.JSON, Providers.CSV, Providers.XML }
+                }
+            }
+        };
         _menuSettings = new MenuSettings()
         {
             Logo = new Logo() { Custom = new MenuIcon() { Type = "css", Class = "example-icon" } },

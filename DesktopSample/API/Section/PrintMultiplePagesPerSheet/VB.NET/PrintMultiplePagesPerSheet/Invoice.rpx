@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<ActiveReportsLayout Version="3.5" PrintWidth="9360" MaxPages="100" DocumentName="Invoice ActiveReport" ScriptLang="VB.NET" MasterReport="0" CompatibilityMode="CrossPlatform">
+<ActiveReportsLayout Version="3.5" PrintWidth="9360" MaxPages="20" DocumentName="Invoice ActiveReport" ScriptLang="VB.NET" MasterReport="0" CompatibilityMode="CrossPlatform">
   <StyleSheet>
     <Style Name="Normal" Value="font-family: ＭＳ Ｐゴシック; font-style: normal; text-decoration: none; font-weight: normal; font-size: 10pt; color: Black; ddo-char-set: 128" />
     <Style Name="Heading1" Value="font-family: Arial; font-size: 16pt; font-style: normal; font-weight: bold" />
@@ -70,7 +70,7 @@
   </Sections>
   <ReportComponentTray />
   <DataSources>
-    <DbDataSource Name="sqlite" Connect="Data Source=..\\..\\..\\..\\..\\..\\..\\..\\Data\\NWIND.db" SQL="SELECT * FROM Invoices WHERE Country = '兵庫県'" />
+    <DbDataSource Name="sqlite" Connect="Data Source=..\\..\\..\\..\\..\\..\\..\\..\\Data\\NWIND.db" SQL="SELECT * FROM Invoices WHERE Country = '神奈川県'" />
   </DataSources>
   <CalculatedFields>
     <Field Name="BillingAddress" Formula="Customers_CompanyName + &quot;&#xA;&quot; + Address + &quot;&#xA;&quot; + City + &quot;, &quot; + Region + &quot;  &quot; + PostalCode" FieldType="None" />

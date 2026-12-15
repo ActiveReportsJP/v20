@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { JSViewer, createViewer} from '@mescius/activereportsnet-viewer-ja';
 
 @Component({
@@ -21,5 +21,10 @@ export class ReportViewerComponent {
       }
 
       this.viewer.openReport(reportId);
+  }
+
+  ngOnDestroy(): void {
+    this.viewer?.destroy();
+    this.viewer = null;
   }
 }

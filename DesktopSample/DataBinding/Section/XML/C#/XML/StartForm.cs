@@ -49,7 +49,7 @@ namespace ActiveReports.Samples.XML
 				if (ds == null)
 				{
 					// エラーが発生した場合、メッセージを表示します。
-					MessageBox.Show(Properties.Resources.DataSourceError, this.Text);
+					MessageBox.Show(this, Properties.Resources.DataSourceError, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 					return;
 				}
 
@@ -78,7 +78,7 @@ namespace ActiveReports.Samples.XML
 			}
 			catch (ReportException ex)
 			{
-				MessageBox.Show(ex.ToString(), Text);
+				MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 
@@ -98,7 +98,7 @@ namespace ActiveReports.Samples.XML
 				if (ds == null)
 				{
 					// エラーが発生した場合、メッセージを表示します。
-					MessageBox.Show(Properties.Resources.DataSourceError, this.Text);
+					MessageBox.Show(this, Properties.Resources.DataSourceError, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 					return;
 				}
 
@@ -112,7 +112,7 @@ namespace ActiveReports.Samples.XML
 			}
 			catch (ReportException ex)
 			{
-				MessageBox.Show(ex.ToString(), Text);
+				MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 	}

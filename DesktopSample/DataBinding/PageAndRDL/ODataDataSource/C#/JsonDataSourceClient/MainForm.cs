@@ -36,7 +36,7 @@ namespace ActiveReports.Samples.ODataDataSource
 				}
 				catch (Exception ex)
 				{
-					MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+					MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 					return;
 				}
 			}

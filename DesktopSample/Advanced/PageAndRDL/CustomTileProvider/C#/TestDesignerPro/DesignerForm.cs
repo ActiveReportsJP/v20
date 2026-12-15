@@ -203,24 +203,38 @@ namespace ActiveReports.Samples.TestDesignerPro
 		//デザイナで「上書きを保存」をクリックして、新しいレポートを開きます。
 		private void OnSave(object sender, EventArgs e)
 		{
-			if (string.IsNullOrEmpty(_reportName)
-				|| string.IsNullOrEmpty(Path.GetDirectoryName(_reportName))
-				|| !File.Exists(_reportName))
+			try
 			{
-				if (PerformSaveAs())
+				if (string.IsNullOrEmpty(_reportName)
+					|| string.IsNullOrEmpty(Path.GetDirectoryName(_reportName))
+					|| !File.Exists(_reportName))
+				{
+					if (PerformSaveAs())
+						reportDesigner.SaveReport(new FileInfo(_reportName));
+				}
+				else
+				{
 					reportDesigner.SaveReport(new FileInfo(_reportName));
+				}
+				SetReportName(_reportName);
 			}
-			else
+			catch (Exception ex)
 			{
-				reportDesigner.SaveReport(new FileInfo(_reportName));
+				MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
-			SetReportName(_reportName);
 		}
 
 		//デザイナで「名前を付けて保存」をクリックして、新しいレポートを開きます。
 		private void OnSaveAs(object sender, EventArgs e)
 		{
-			PerformSaveAs();
+			try
+			{
+				PerformSaveAs();
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 		}
 
 		private bool PerformSaveAs()
@@ -268,7 +282,7 @@ namespace ActiveReports.Samples.TestDesignerPro
 		{
 			if (reportDesigner.IsDirty)
 			{
-				DialogResult result = MessageBox.Show(Resources.SaveConformation, "", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+				DialogResult result = MessageBox.Show(this, Resources.SaveConformation, this.Text, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
 				if (result == DialogResult.Cancel)
 				{
@@ -276,8 +290,15 @@ namespace ActiveReports.Samples.TestDesignerPro
 				}
 				if (result == DialogResult.Yes)
 				{
-					return PerformSaveAs();
-
+					try
+					{
+						return PerformSaveAs();
+					}
+					catch (Exception ex)
+					{
+						MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+						return false;
+					}
 				}
 			}
 			return true;

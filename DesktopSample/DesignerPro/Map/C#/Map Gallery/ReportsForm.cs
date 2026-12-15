@@ -204,24 +204,38 @@ namespace ActiveReports.Samples.MapGallery
 		//Getting the Designer to open a report on "Save" menu item click.
 		private void OnSave(object sender, EventArgs e)
 		{
-			if (string.IsNullOrEmpty(_reportName)
-				|| string.IsNullOrEmpty(Path.GetDirectoryName(_reportName))
-				|| !File.Exists(_reportName))
+			try
 			{
-				if (PerformSaveAs())
+				if (string.IsNullOrEmpty(_reportName)
+					|| string.IsNullOrEmpty(Path.GetDirectoryName(_reportName))
+					|| !File.Exists(_reportName))
+				{
+					if (PerformSaveAs())
+						reportDesigner.SaveReport(new FileInfo(_reportName));
+				}
+				else
+				{
 					reportDesigner.SaveReport(new FileInfo(_reportName));
+				}
+				SetReportName(_reportName);
 			}
-			else
+			catch (Exception ex)
 			{
-				reportDesigner.SaveReport(new FileInfo(_reportName));
+				MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
-			SetReportName(_reportName);
 		}
 
 		//Getting the Designer to open a report on "Save As" menu item click.
 		private void OnSaveAs(object sender, EventArgs e)
 		{
-			PerformSaveAs();
+			try
+			{
+				PerformSaveAs();
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 		}
 
 		private bool PerformSaveAs()
@@ -260,7 +274,7 @@ namespace ActiveReports.Samples.MapGallery
 		{
 			if (reportDesigner.IsDirty)
 			{
-				DialogResult result = MessageBox.Show(Properties.Resources.ReportDirtyMessage, "", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+				DialogResult result = MessageBox.Show(this, Properties.Resources.ReportDirtyMessage, this.Text, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
 				if (result == DialogResult.Cancel)
 				{
@@ -268,8 +282,15 @@ namespace ActiveReports.Samples.MapGallery
 				}
 				if (result == DialogResult.Yes)
 				{
-					return PerformSaveAs();
-
+					try
+					{
+						return PerformSaveAs();
+					}
+					catch (Exception ex)
+					{
+						MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+						return false;
+					}
 				}
 			}
 			return true;
@@ -419,7 +440,7 @@ namespace ActiveReports.Samples.MapGallery
 			{
 				if (e.Node.Parent != null)
 				{
-					MessageBox.Show(Properties.Resources.InvalidFileText);
+					MessageBox.Show(this, Properties.Resources.InvalidFileText, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 				}
 			}
 		}

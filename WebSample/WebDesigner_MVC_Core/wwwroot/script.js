@@ -22,7 +22,7 @@ arWebDesigner.create('#ar-web-designer', {
     language: 'ja',
     rpx: { enabled: true },
     appBar: { openButton: { visible: true } },
-    data: { dataSets: { canModify: true }, dataSources: { canModify: true } },
+    data: { dataSets: { canModify: true }, dataSources: { canModify: true, options: { predefinedProviders: ['SQL', 'OLEDB', 'ODBC', 'JSON', 'CSV', 'XML'] } } },
     preview: {
         openViewer: (options) => {
             if (viewer) {

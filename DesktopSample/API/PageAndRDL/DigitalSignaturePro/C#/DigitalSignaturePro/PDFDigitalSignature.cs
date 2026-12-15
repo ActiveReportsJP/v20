@@ -112,16 +112,16 @@ namespace ActiveReports.Samples.DigitalSignaturePro
 				});
 
 				// 通知メッセージを表示します。
-				MessageBox.Show(Resource.FinishExportMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+				MessageBox.Show(this, Resource.FinishExportMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
 			}
 			catch (PdfSigningException)
 			{
 				File.Delete(sfd.FileName);
-				MessageBox.Show(Resource.LimitMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+				MessageBox.Show(this, Resource.LimitMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show(ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+				MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 			finally
 			{

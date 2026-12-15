@@ -28,7 +28,7 @@ Public Class AnnotationForm
 	Private Sub tsbExport_Click(ByVal sender As Object, ByVal e As EventArgs) Handles _tsbAnnotation.Click
 		'注釈の有無に応じて、確認メッセージを表示します。 
 		If arvMain.Document.Pages(arvMain.ReportViewer.CurrentPage - 1).Annotations.Count > 0 Then
-			MessageBox.Show(My.Resources.StampMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+			MessageBox.Show(Me, My.Resources.StampMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
 			Return
 		End If
 		' 印鑑イメージをリソースから取得します。

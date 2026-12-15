@@ -48,7 +48,7 @@ namespace ActiveReports.Samples.CrossTabReport
 			catch (Exception ex)
 			{
 				//レポート作成時にエラーが発生した際にはメッセージを表示します。
-				MessageBox.Show(ex.ToString(), Text);
+				MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 	}

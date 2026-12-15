@@ -42,7 +42,7 @@ namespace ActiveReports.Samples.CustomAnnotation
 			//注釈の有無に応じて、確認メッセージを表示します。 
 			if (arvMain.Document.Pages[arvMain.ReportViewer.CurrentPage - 1].Annotations.Count > 0)
 			{
-				MessageBox.Show(Properties.Resources.StampMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+				MessageBox.Show(this, Properties.Resources.StampMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
 				return;
 			}
 

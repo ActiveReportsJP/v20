@@ -326,7 +326,15 @@ namespace ActiveReports.Samples.Designer
 
 				if (result == DialogResult.Yes)
 				{
-					return PerformSave();
+					try
+					{
+						return PerformSave();
+					}
+					catch (Exception ex)
+					{
+						MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+						return false;
+					}
 				}
 			}
 
@@ -527,12 +535,26 @@ namespace ActiveReports.Samples.Designer
 
 		private void OnSave(object sender, EventArgs e)
 		{
-			PerformSave();
+			try
+			{
+				PerformSave();
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 		}
 
 		private void OnSaveAs(object sender, EventArgs e)
 		{
-			PerformSaveAs();
+			try
+			{
+				PerformSaveAs();
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(this, ex.Message, this.Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+			}
 		}
 
 		private void OnExport(object sender, EventArgs e)

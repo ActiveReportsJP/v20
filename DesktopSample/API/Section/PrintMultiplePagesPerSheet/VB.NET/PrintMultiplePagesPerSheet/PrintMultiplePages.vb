@@ -1,5 +1,6 @@
 ﻿Imports System.Drawing
 Imports System.Text
+Imports System.Threading
 Imports System.Windows.Forms
 Imports System.Xml
 Imports GrapeCity.ActiveReports
@@ -7,7 +8,7 @@ Imports GrapeCity.ActiveReports.Document
 Imports GrapeCity.ActiveReports.Document.Section
 
 Public Class PrintMultiplePages
-	
+
 	Private Const SpaceBetweenPages As Single = 50.0F ' 50 document units
 
 	Private _maxPageSize As SizeF = SizeF.Empty
@@ -80,12 +81,33 @@ Public Class PrintMultiplePages
 		If DialogResult.OK = dlgPrint.ShowDialog(Me) Then
 			_numberOfPagesPerPrinterPage = CType(cmbPageCount.SelectedItem.ToString(), Integer)
 			If _numberOfPagesPerPrinterPage Mod 2 > 0 Then
-				_numberOfPagesPerPrinterPage = CInt(_numberOfPagesPerPrinterPage / 2 * 2)
+				_numberOfPagesPerPrinterPage = (_numberOfPagesPerPrinterPage \ 2) * 2
 			End If 'デフォルト値を設定します。
 			_currentNumberOfPagesPrinted = 0
-			_numberOfPagesToPrint = CInt(_pageCount / _numberOfPagesPerPrinterPage)
-			_numberOfPagesToPrint += CInt(IIf(_pageCount Mod _numberOfPagesPerPrinterPage > 0, 1, 0))
-			PrintDocument.Print()
+			_numberOfPagesToPrint = _pageCount \ _numberOfPagesPerPrinterPage
+			_numberOfPagesToPrint += If(_pageCount Mod _numberOfPagesPerPrinterPage > 0, 1, 0)
+			PrintDocument.DocumentName = _numberOfPagesToPrint.ToString()
+
+			btnPrint.Enabled = False
+			Dim thread As New Thread(
+				Sub()
+					Dim printError As Exception = Nothing
+					Try
+						PrintDocument.Print()
+					Catch ex As Exception
+						printError = ex
+					End Try
+
+					BeginInvoke(New Action(
+						Sub()
+							btnPrint.Enabled = True
+							If printError IsNot Nothing Then
+								MessageBox.Show(Me, printError.Message)
+							End If
+						End Sub))
+				End Sub)
+			thread.SetApartmentState(ApartmentState.STA)
+			thread.Start()
 		End If
 	End Sub
 
@@ -104,8 +126,8 @@ Public Class PrintMultiplePages
 			bounds.Width = e.Graphics.VisibleClipBounds.Width
 			bounds.Height = e.Graphics.VisibleClipBounds.Height
 			If _currentPageIndex = 0 Then
-				_pagesAcross = CInt(_numberOfPagesPerPrinterPage / 2)
-				_pagesDown = CInt(_numberOfPagesPerPrinterPage / _pagesAcross)
+				_pagesAcross = _numberOfPagesPerPrinterPage \ 2
+				_pagesDown = _numberOfPagesPerPrinterPage \ _pagesAcross
 				_pageScaledSize.Width = (bounds.Width - SpaceBetweenPages * (_pagesAcross - 1)) / _pagesAcross
 				_pageScaledSize.Height = (bounds.Height - SpaceBetweenPages * (_pagesDown - 1)) / _pagesDown
 				_scaleFactor = _pageScaledSize.Width / _maxPageSize.Width

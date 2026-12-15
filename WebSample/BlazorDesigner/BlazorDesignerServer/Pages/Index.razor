@@ -34,7 +34,14 @@
         _data = new DataSettings
         {
             DataSets = new DataSets { CanModify = true },
-            DataSources = new DataSources { CanModify = true }
+            DataSources = new DataSources
+            {
+                CanModify = true,
+                Options = new DataSourcesOptions
+                {
+                    PredefinedProviders = new[] { Providers.SQL, Providers.OLEDB, Providers.ODBC, Providers.JSON, Providers.CSV, Providers.XML }
+                }
+            }
         };
         _preview = new PreviewSettings
         {

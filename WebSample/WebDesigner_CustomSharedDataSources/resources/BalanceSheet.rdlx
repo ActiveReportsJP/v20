@@ -638,7 +638,8 @@
 												</BorderWidth>
 											</Style>
 											<CanGrow>true</CanGrow>
-											<Value>=Fields.Item("['Machinary&amp;Equipment']").Value</Value>
+											<DataElementName>Machinary&amp;Equipment</DataElementName>
+											<Value>=Fields.Item("Machinary&amp;Equipment").Value</Value>
 										</Textbox>
 									</ReportItems>
 								</TableCell>
@@ -707,7 +708,8 @@
 												</BorderWidth>
 											</Style>
 											<CanGrow>true</CanGrow>
-											<Value>=Fields.Item("['Furniture&amp;Fixtures']").Value</Value>
+											<DataElementName>Furniture&amp;Fixtures</DataElementName>
+											<Value>=Fields.Item("Furniture&amp;Fixtures").Value</Value>
 										</Textbox>
 									</ReportItems>
 								</TableCell>
@@ -845,7 +847,8 @@
 												</BorderWidth>
 											</Style>
 											<CanGrow>true</CanGrow>
-											<Value>=Fields.Item("['RealEstate/Buildings']").Value</Value>
+											<DataElementName>RealEstate&amp;Buildings</DataElementName>
+											<Value>=Fields.Item("RealEstate&amp;Buildings").Value</Value>
 										</Textbox>
 									</ReportItems>
 								</TableCell>
@@ -2426,7 +2429,7 @@
 												</BorderWidth>
 											</Style>
 											<CanGrow>true</CanGrow>
-											<Value>=Fields.Item("['Prepaid Expenses']").Value</Value>
+											<Value>=Fields!PrepaidExpenses.Value</Value>
 										</Textbox>
 									</ReportItems>
 								</TableCell>
@@ -2803,8 +2806,8 @@
 				<Field Name="Inventory">
 					<DataField>Inventory</DataField>
 				</Field>
-				<Field Name="['Prepaid Expenses']">
-					<DataField>['Prepaid Expenses']</DataField>
+				<Field Name="PrepaidExpenses">
+					<DataField>PrepaidExpenses</DataField>
 				</Field>
 				<Field Name="OtherCurrentAssets">
 					<DataField>OtherCurrentAssets</DataField>
@@ -2830,17 +2833,17 @@
 				<Field Name="TotalCurrentLiabilities">
 					<DataField>TotalCurrentLiabilities</DataField>
 				</Field>
-				<Field Name="['Machinary&amp;Equipment']">
-					<DataField>['Machinary&amp;Equipment']</DataField>
+				<Field Name="Machinary&amp;Equipment">
+					<DataField>['Machinary&amp;amp;Equipment']</DataField>
 				</Field>
-				<Field Name="['Furniture&amp;Fixtures']">
-					<DataField>['Furniture&amp;Fixtures']</DataField>
+				<Field Name="Furniture&amp;Fixtures">
+					<DataField>['Furniture&amp;amp;Fixtures']</DataField>
 				</Field>
 				<Field Name="LeaseholdImprovements">
 					<DataField>LeaseholdImprovements</DataField>
 				</Field>
-				<Field Name="['RealEstate/Buildings']">
-					<DataField>['RealEstate/Buildings']</DataField>
+				<Field Name="RealEstate&amp;Buildings">
+					<DataField>['RealEstate&amp;amp;Buildings']</DataField>
 				</Field>
 				<Field Name="OtherFixedAssets">
 					<DataField>OtherFixedAssets</DataField>

@@ -288,7 +288,12 @@ Public Class DesignerForm
 			End If
 
 			If result = DialogResult.Yes Then
-				Return PerformSave()
+				Try
+					Return PerformSave()
+				Catch ex As Exception
+					MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+					Return False
+				End Try
 			End If
 		End If
 
@@ -469,11 +474,19 @@ Public Class DesignerForm
 	End Function
 
 	Private Sub OnSave(sender As Object, e As EventArgs)
-		PerformSave()
+		Try
+			PerformSave()
+		Catch ex As Exception
+			MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+		End Try
 	End Sub
 
 	Private Sub OnSaveAs(sender As Object, e As EventArgs)
-		PerformSaveAs()
+		Try
+			PerformSaveAs()
+		Catch ex As Exception
+			MessageBox.Show(Me, ex.Message, Me.Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+		End Try
 	End Sub
 
 	Private Sub OnExport(sender As Object, e As EventArgs)

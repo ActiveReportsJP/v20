@@ -6,11 +6,11 @@
     "license": "MIT",
     "dependencies": {},
     "devDependencies": {
-        "@mescius/activereportsnet-viewer-ja": "20.0.1",
-        "@mescius/activereportsnet-designer-ja": "20.0.1",
+        "@mescius/activereportsnet-viewer-ja": "20.2.0",
+        "@mescius/activereportsnet-designer-ja": "20.2.0",
         "ncp": "^2.0.0"
     },
     "scripts": {
-        "build": "ncp ./node_modules/@mescius/activereportsnet-viewer-ja/dist ../wwwroot && ncp ./node_modules/@mescius/activereportsnet-designer-ja/dist ../wwwroot"
+        "build": "ncp ./node_modules/@mescius/activereportsnet-viewer-ja/dist ../wwwroot && ncp ./node_modules/@mescius/activereportsnet-designer-ja/dist/umd ../wwwroot"
     }
 }
